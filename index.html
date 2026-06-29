@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LifeFlow - Professional Blood Bank Dashboard</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Main Stylesheet -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- 7. Latest Updates (Announcements using marquee tag, styled beautifully) -->
+    <div class="announcement-banner">
+        <span class="banner-label">🚨 LATEST UPDATES:</span>
+        <marquee behavior="scroll" direction="left" scrollamount="6" onmouseover="this.stop();" onmouseout="this.start();">
+            🚨 CRITICAL NEED: O-Negative and B-Negative blood units are running extremely low at City General Hospital. 
+            🩸 Upcoming Blood Donation Camp: July 5th at Community Hall (9:00 AM - 4:00 PM). Register now! 
+            🏆 Champion Donor Milestone: Over 150 successful transfusions logged this month. Thank you donors! 
+            📢 Notice: System update scheduled on July 2nd from 2:00 AM to 4:00 AM IST.
+        </marquee>
+    </div>
+
+    <!-- 1. Header (Logo, Name, Tagline, Student Name, Register Number) -->
+    <header class="main-header">
+        <div class="header-left">
+            <div class="app-logo">
+                <svg viewBox="0 0 100 100" class="logo-svg">
+                    <path d="M50,15 C50,15 80,45 80,65 C80,81.5 66.5,95 50,95 C33.5,95 20,81.5 20,65 C20,45 50,15 50,15 Z" fill="var(--primary-color)" />
+                    <path d="M42,55 H58 M50,47 V63" stroke="#FFF" stroke-width="6" stroke-linecap="round" />
+                    <circle cx="50" cy="65" r="3" fill="#FFF" opacity="0.3" />
+                </svg>
+                <div class="logo-text">
+                    <h1>LifeFlow</h1>
+                    <span class="tagline">Every drop counts, every donor is a hero.</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="header-right">
+            <!-- Student Detail Configuration (persists to localStorage) -->
+            <div class="student-badge" id="studentBadge" title="Click to edit Student details">
+                <div class="student-avatar">👤</div>
+                <div class="student-info">
+                    <span class="student-name-label">Student: <strong id="headerStudentName">John Doe</strong></span>
+                    <span class="student-reg-label">Reg No: <strong id="headerRegNo">23IT000</strong></span>
+                </div>
+                <button class="edit-profile-btn" id="editProfileBtn" aria-label="Edit Profile Details">✏️</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- 2. Navigation Bar (Home, Dashboard, Services, Reports, About, Contact, Logout) -->
+    <nav class="main-nav">
+        <div class="nav-links">
+            <a href="#home" class="nav-link active" data-section="home">Home</a>
+            <a href="#dashboard" class="nav-link" data-section="dashboard">Dashboard</a>
+            <a href="#services" class="nav-link" data-section="services">Services</a>
+            <a href="#reports" class="nav-link" data-section="reports">Reports</a>
+            <a href="#about" class="nav-link" data-section="about">About</a>
+            <a href="#contact" class="nav-link" data-section="contact">Contact</a>
+        </div>
+        <div class="nav-right">
+            <a href="#logout" class="nav-link logout-btn" id="logoutBtn">Logout</a>
+        </div>
+    </nav>
+
+    <!-- Main Workspace Grid -->
+    <div class="app-layout">
+        
+        <!-- Sidebar Settings & Logs (Visual Polish) -->
+        <aside class="app-sidebar">
+            <!-- Quick Profile Configuration Modal/Drawer -->
+            <div class="sidebar-card profile-settings-card">
+                <h3>Configure Student Profile</h3>
+                <p class="card-desc">Your details will be synchronized across the Header, Footer, and Page dynamically.</p>
+                <form id="profileForm" class="sidebar-form">
+                    <div class="form-group-compact">
+                        <label for="studentNameInput">Student Name</label>
+                        <input type="text" id="studentNameInput" placeholder="Enter your name" value="John Doe">
+                    </div>
+                    <div class="form-group-compact">
+                        <label for="regNoInput">Register Number</label>
+                        <input type="text" id="regNoInput" placeholder="Enter register number" value="23IT000">
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-sm">Save & Apply</button>
+                </form>
+            </div>
+
+            <!-- Live Dashboard Feeds -->
+            <div class="sidebar-card feed-card">
+                <h3>Live Transaction Feed</h3>
+                <div class="feed-container" id="feedContainer">
+                    <div class="feed-item urgent">
+                        <div class="feed-time">Just Now</div>
+                        <div class="feed-msg">Emergency Request: O+ Blood needed at City Hospital</div>
+                    </div>
+                    <div class="feed-item success">
+                        <div class="feed-time">10m ago</div>
+                        <div class="feed-msg">Donor Sarah Jenkins completed A- donation</div>
+                    </div>
+                    <div class="feed-item info">
+                        <div class="feed-time">45m ago</div>
+                        <div class="feed-msg">New donor registration from Postal Code 600028</div>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Body -->
+        <main class="main-content">
+
+            <!-- Section 3: Welcome Section (Welcome Message, Project Description, Vision, Mission) -->
+            <section id="home" class="page-section active-section">
+                <div class="welcome-banner">
+                    <div class="welcome-text">
+                        <h2>Welcome to LifeFlow Portal</h2>
+                        <p class="lead-desc">Empowering medical centers and voluntary donors to connect seamlessly. LifeFlow is an advanced, real-time blood bank management solution designed to bridge the gap between emergency demand and lifesaving donations.</p>
+                    </div>
+                </div>
+
+                <div class="vision-mission-grid">
+                    <div class="vm-card vision">
+                        <div class="card-icon">👁️</div>
+                        <h3>Our Vision</h3>
+                        <p>To eliminate blood shortages globally by leveraging real-time logistics, smart inventory tracking, and an instantly responsive community of verified voluntary donors.</p>
+                    </div>
+                    <div class="vm-card mission">
+                        <div class="card-icon">🎯</div>
+                        <h3>Our Mission</h3>
+                        <p>To build a robust digital pipeline that registers, screens, and maps donors to nearby emergencies within minutes, ensuring safe blood reaches patients at the right moment.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Section 4: Dashboard Statistics (Total Users, Active Users, Revenue, Transactions, Notifications, Pending Tasks) -->
+            <section id="dashboard" class="page-section">
+                <h2 class="section-title">Operations Dashboard</h2>
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon users-icon">👥</div>
+                        <div class="stat-info">
+                            <span class="stat-title">Total Users</span>
+                            <h3 class="stat-value" id="stat-total-users" data-target="1420">0</h3>
+                            <span class="stat-sub">Donors & Receivers</span>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon active-icon">⚡</div>
+                        <div class="stat-info">
+                            <span class="stat-title">Active Users</span>
+                            <h3 class="stat-value" id="stat-active-users" data-target="486">0</h3>
+                            <span class="stat-sub">Online / Available</span>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon revenue-icon">💰</div>
+                        <div class="stat-info">
+                            <span class="stat-title">Revenue</span>
+                            <h3 class="stat-value" id="stat-revenue" data-target="24500">$0</h3>
+                            <span class="stat-sub">Community Grants</span>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon transaction-icon">🔄</div>
+                        <div class="stat-info">
+                            <span class="stat-title">Transactions</span>
+                            <h3 class="stat-value" id="stat-transactions" data-target="812">0</h3>
+                            <span class="stat-sub">Blood Units Dispatched</span>
+                        </div>
+                    </div>
+                    <div class="stat-card urgent-pulse">
+                        <div class="stat-icon notification-icon">🔔</div>
+                        <div class="stat-info">
+                            <span class="stat-title">Notifications</span>
+                            <h3 class="stat-value text-danger" id="stat-notifications" data-target="8">0</h3>
+                            <span class="stat-sub">Critical Alerts Active</span>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon task-icon">📋</div>
+                        <div class="stat-info">
+                            <span class="stat-title">Pending Tasks</span>
+                            <h3 class="stat-value" id="stat-tasks" data-target="5">0</h3>
+                            <span class="stat-sub">Awaiting Dispatch</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="dashboard-details-row">
+                    <!-- Section 9: Application Modules Table (Module ID, Module Name, Description) -->
+                    <div class="dashboard-table-container">
+                        <div class="table-header-flex">
+                            <h3>Application Management Modules</h3>
+                            <div class="table-search-box">
+                                <span class="search-icon">🔍</span>
+                                <input type="text" id="tableSearchInput" placeholder="Filter modules...">
+                            </div>
+                        </div>
+                        <div class="responsive-table-wrapper">
+                            <table class="data-table" id="modulesTable">
+                                <thead>
+                                    <tr>
+                                        <th>Module ID</th>
+                                        <th>Module Name</th>
+                                        <th>Description</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr class="table-row">
+                                        <td class="cell-id">MD-101</td>
+                                        <td class="cell-name">Donor Eligibility Check</td>
+                                        <td>Automates questionnaire screening and tracks donation wait times between donations.</td>
+                                    </tr>
+                                    <tr class="table-row">
+                                        <td class="cell-id">MD-102</td>
+                                        <td class="cell-name">Blood Stock Inventory</td>
+                                        <td>Real-time tracking of blood bags, components (platelets, plasma), storage temperature, and expiry warnings.</td>
+                                    </tr>
+                                    <tr class="table-row">
+                                        <td class="cell-id">MD-103</td>
+                                        <td class="cell-name">Geo-Match Dispatcher</td>
+                                        <td>Calculates nearest eligible matches for urgent requests and coordinates fast transport/courier tracking.</td>
+                                    </tr>
+                                    <tr class="table-row">
+                                        <td class="cell-id">MD-104</td>
+                                        <td class="cell-name">Analytics & Reports</td>
+                                        <td>Compiles blood bank usage trends, forecasting demands, and exporting monthly compliance PDFs.</td>
+                                    </tr>
+                                    <tr class="table-row">
+                                        <td class="cell-id">MD-105</td>
+                                        <td class="cell-name">Public Campaign Planner</td>
+                                        <td>Coordinates local donation camp events, manages registration links, and registers volunteers.</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Section 5 & 6: Features & Services Section -->
+            <section id="services" class="page-section">
+                <h2 class="section-title">Services & Features</h2>
+                <div class="services-features-row">
+                    
+                    <!-- 5. Features Section (Display features using <ul> and <li> tags) -->
+                    <div class="feature-box">
+                        <h3>Core System Features</h3>
+                        <p class="box-intro">Advanced technological systems embedded in our platform:</p>
+                        <ul class="styled-list features-list">
+                            <li>
+                                <div class="list-title">⚡ Real-Time Donor Geo-Mapping</div>
+                                <div class="list-desc">Instantly locate compatible donors within a 10km radius of the requesting hospital.</div>
+                            </li>
+                            <li>
+                                <div class="list-title">❄️ Temperature Cold-Chain Monitoring</div>
+                                <div class="list-desc">IoT-enabled storage alerts preventing spoilage by monitoring temperature fluctuations (1°C - 6°C).</div>
+                            </li>
+                            <li>
+                                <div class="list-title">🔒 Encrypted Health Record Privacy</div>
+                                <div class="list-desc">State-of-the-art secure screening records ensuring absolute confidentiality of donor medical files.</div>
+                            </li>
+                            <li>
+                                <div class="list-title">📲 Instant SMS & Push Broadcaster</div>
+                                <div class="list-desc">Automated system to notify nearby matching donors immediately during mass-casualty events.</div>
+                            </li>
+                            <li>
+                                <div class="list-title">🏅 Smart Donor Gamification & Badges</div>
+                                <div class="list-desc">Reward system for frequent voluntary donors, unlocking milestone achievements.</div>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- 6. Services Section (Display services using <ol> and <li> tags) -->
+                    <div class="service-box">
+                        <h3>Our Standard Workflow Service</h3>
+                        <p class="box-intro">Sequential process execution for safety and efficiency:</p>
+                        <ol class="styled-ordered-list services-list">
+                            <li>
+                                <div class="list-title">Donor Registration & Typing</div>
+                                <div class="list-desc">Quick enrollment followed by complete blood typing (ABO + Rh) and general vitals screening.</div>
+                            </li>
+                            <li>
+                                <div class="list-title">Sterile Donation Extraction</div>
+                                <div class="list-desc">Safe extraction under clinical supervision, collecting precisely 350ml - 450ml of blood.</div>
+                            </li>
+                            <li>
+                                <div class="list-title">Lab Testing & Component Separation</div>
+                                <div class="list-desc">Rigorous screening for infectious diseases and separation into Packed Red Cells, Platelets, and Plasma.</div>
+                            </li>
+                            <li>
+                                <div class="list-title">Inventory Preservation & Vaulting</div>
+                                <div class="list-desc">Secure storage in temperature-controlled chambers, updating the live dashboard inventory instantly.</div>
+                            </li>
+                            <li>
+                                <div class="list-title">Compatibility Match & Rapid Dispatch</div>
+                                <div class="list-desc">Cross-matching receiver blood sample with stored units and packing into cold-chain shipping boxes.</div>
+                            </li>
+                            <li>
+                                <div class="list-title">Transfusion and Aftercare</div>
+                                <div class="list-desc">Overseeing final patient transfusion and checking donor vitals to ensure perfect recuperation.</div>
+                            </li>
+                        </ol>
+                    </div>
+
+                </div>
+            </section>
+
+            <!-- Section 8: Registration Form (Name, Email, Phone Number, Password, Gender, Date of Birth, Address, Submit and Reset Buttons) -->
+            <section id="reports" class="page-section">
+                <h2 class="section-title">Registration & Records</h2>
+                <div class="registration-layout">
+                    
+                    <div class="registration-info">
+                        <h3>Join the Lifesaving Registry</h3>
+                        <p>Become a registered donor or partner hospital. Once registered, our AI matching dispatcher can coordinate emergency dispatches in real-time.</p>
+                        <div class="requirements-badge">
+                            <h4>Donor Eligibility Minimums:</h4>
+                            <ul>
+                                <li>Age: 18 - 65 years</li>
+                                <li>Weight: Minimum 45kg (99 lbs)</li>
+                                <li>Health: Free from active respiratory or systemic infections</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="form-container">
+                        <div class="form-header">
+                            <h4>New Member Enrollment</h4>
+                            <span class="sub-form">Provide accurate credentials for safety verification</span>
+                        </div>
+                        <!-- Registration Form -->
+                        <form id="donorRegistrationForm" class="dashboard-form">
+                            <div class="form-grid">
+                                <!-- Name -->
+                                <div class="form-group">
+                                    <label for="donorName">Full Name</label>
+                                    <input type="text" id="donorName" placeholder="Enter Full Name" required>
+                                </div>
+                                <!-- Email -->
+                                <div class="form-group">
+                                    <label for="donorEmail">Email Address</label>
+                                    <input type="email" id="donorEmail" placeholder="name@domain.com" required>
+                                </div>
+                                <!-- Phone Number -->
+                                <div class="form-group">
+                                    <label for="donorPhone">Phone Number</label>
+                                    <input type="tel" id="donorPhone" placeholder="10-digit Mobile Number" required pattern="[0-9]{10}">
+                                </div>
+                                <!-- Password -->
+                                <div class="form-group">
+                                    <label for="donorPassword">Password</label>
+                                    <input type="password" id="donorPassword" placeholder="Create Strong Password" required minlength="6">
+                                </div>
+                                <!-- Gender -->
+                                <div class="form-group">
+                                    <label for="donorGender">Gender</label>
+                                    <select id="donorGender" required>
+                                        <option value="" disabled selected>Select Gender</option>
+                                        <option value="Male">Male</option>
+                                        <option value="Female">Female</option>
+                                        <option value="Non-Binary">Non-Binary</option>
+                                        <option value="Prefer Not To Say">Prefer Not To Say</option>
+                                    </select>
+                                </div>
+                                <!-- Date of Birth -->
+                                <div class="form-group">
+                                    <label for="donorDob">Date of Birth</label>
+                                    <input type="date" id="donorDob" required>
+                                </div>
+                            </div>
+                            <!-- Address -->
+                            <div class="form-group full-width">
+                                <label for="donorAddress">Full Address</label>
+                                <textarea id="donorAddress" rows="3" placeholder="Enter street address, city, state, pincode" required></textarea>
+                            </div>
+                            
+                            <!-- Action Buttons -->
+                            <div class="form-actions">
+                                <button type="reset" class="btn btn-secondary" id="resetBtn">Reset</button>
+                                <button type="submit" class="btn btn-primary" id="submitBtn">Register Donor</button>
+                            </div>
+                        </form>
+                    </div>
+
+                </div>
+            </section>
+
+            <!-- Section 10: Contact Information (Email, Phone Number, Address, Social Media Links) -->
+            <section id="contact" class="page-section">
+                <h2 class="section-title">Get in Touch</h2>
+                
+                <div class="contact-grid">
+                    <!-- Office details -->
+                    <div class="contact-card-info">
+                        <div class="contact-item">
+                            <span class="contact-icon">📧</span>
+                            <div class="contact-detail">
+                                <span class="detail-label">Email Support</span>
+                                <a href="mailto:support@lifeflow.org" class="detail-val">support@lifeflow.org</a>
+                            </div>
+                        </div>
+
+                        <div class="contact-item">
+                            <span class="contact-icon">📞</span>
+                            <div class="contact-detail">
+                                <span class="detail-label">Emergency Helpline</span>
+                                <a href="tel:+18005553569" class="detail-val">+1 (800) 555-FLOW</a>
+                            </div>
+                        </div>
+
+                        <div class="contact-item">
+                            <span class="contact-icon">📍</span>
+                            <div class="contact-detail">
+                                <span class="detail-label">Central Repository HQ</span>
+                                <address class="detail-val">100 Red Cross Ave, Suite 400, Biotech Park, NY 10016</address>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Interactive Social links & map frame -->
+                    <div class="contact-card-socials">
+                        <h3>Connect With Us</h3>
+                        <p>Follow our campaigns, public blood donation camps, and system announcements on social networks.</p>
+                        <div class="social-links-flex">
+                            <a href="https://github.com" target="_blank" class="social-btn github" id="social-github" title="GitHub">
+                                <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor">
+                                    <path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/>
+                                </svg>
+                            </a>
+                            <a href="https://linkedin.com" target="_blank" class="social-btn linkedin" id="social-linkedin" title="LinkedIn">
+                                <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor">
+                                    <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
+                                </svg>
+                            </a>
+                            <a href="https://twitter.com" target="_blank" class="social-btn twitter" id="social-twitter" title="Twitter/X">
+                                <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor">
+                                    <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+                                </svg>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- About Section (General project details) -->
+            <section id="about" class="page-section">
+                <h2 class="section-title">About the Initiative</h2>
+                <div class="about-card">
+                    <div class="about-grid">
+                        <div class="about-text">
+                            <h3>A Digital Core for Voluntary Blood Donation</h3>
+                            <p>LifeFlow was developed as a laboratory project under the course <strong>23IT721 – Full Stack Development Laboratory</strong>. It represents a state-of-the-art solution mapping high-volume data modules into a high-fidelity control dashboard.</p>
+                            <p>By connecting multiple functional components—from real-time statistics counter modules, search filters, interactive registration protocols, and responsive templates—LifeFlow showcases the capabilities of semantic structured layouts and robust styling configurations.</p>
+                        </div>
+                        <div class="about-illustration">
+                            <div class="ill-heart">❤️</div>
+                            <div class="ill-pulse-line"></div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <!-- Toast Notification Container (Dynamic Alert popup) -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <!-- 11. Footer (© 2026 Application Name, Designed by Student Name) -->
+    <footer class="main-footer">
+        <div class="footer-content">
+            <div class="footer-left">
+                <p>&copy; 2026 <strong>LifeFlow</strong> Blood Bank Management. All Rights Reserved.</p>
+            </div>
+            <div class="footer-right">
+                <p>Designed and Programmed by <span class="footer-author" id="footerStudentName">John Doe</span> (Reg: <span class="footer-reg" id="footerRegNo">23IT000</span>)</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Main JavaScript Logic -->
+    <script src="app.js"></script>
+</body>
+</html>
